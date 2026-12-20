@@ -16,3 +16,5 @@ Showcase website for a Gujarati short film built by Janvi Mansukhbhai Badingji.
 4. After a minute or two the site is live at `https://<your-username>.github.io/<repository-name>/`.
 
 The browser upload on GitHub accepts files up to 25 MB, and the video is smaller than that.
+
+On a phone the page switches to a single column with a bottom bar (Watch, About, Scenes, Share). The Share button opens the phone's share sheet.

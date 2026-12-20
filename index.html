@@ -2,13 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101a2a">
 <title>એક ભૂલ, આખું જીવન | A Gujarati short film by Janvi Mansukhbhai Badingji</title>
 <meta name="description" content="Ek Bhool Aakhu Jivan (One Mistake, a Whole Life) is a 100-second Gujarati short film about a student, his mother, and the decision to ask for help. Built by Janvi Mansukhbhai Badingji.">
 <meta name="author" content="Janvi Mansukhbhai Badingji">
 <meta property="og:title" content="એક ભૂલ, આખું જીવન (One Mistake, a Whole Life)">
 <meta property="og:description" content="A 100-second Gujarati short film about addiction, family and asking for help. Built by Janvi Mansukhbhai Badingji.">
 <meta property="og:type" content="video.other">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23101a2a'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' font-weight='700' text-anchor='middle' fill='%23f0b90b'%3EJB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
@@ -18,114 +20,161 @@
   --slate:#475569; --muted:#a9b4c4; --rule:#d5dbe3; --amber:#f0b90b;
   --serif:"Source Serif 4","Hind Vadodara",Georgia,serif;
   --sans:"Hind Vadodara","Segoe UI",system-ui,-apple-system,sans-serif;
+  --bar:60px;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:var(--sans);font-size:1.0625rem;line-height:1.65;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);font-size:1.0625rem;line-height:1.65;color:var(--ink);background:var(--paper);touch-action:manipulation}
 a{color:inherit}
+button{touch-action:manipulation}
 :focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:2px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(24px,env(safe-area-inset-left)) 0 max(24px,env(safe-area-inset-right))}
+[id]{scroll-margin-top:72px}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
-/* top bar */
-.bar{background:var(--ink);color:var(--white);border-bottom:1px solid #26344b}
-.bar .wrap{display:flex;justify-content:space-between;align-items:center;min-height:56px;gap:16px}
-.bar strong{font-family:var(--serif);font-weight:600;font-size:1.05rem}
-.bar nav{display:flex;gap:24px;font-size:.95rem}
-.bar nav a{color:var(--muted);text-decoration:none}
-.bar nav a:hover{color:var(--white)}
+/* header */
+.top{position:sticky;top:0;z-index:30;background:rgba(16,26,42,.96);backdrop-filter:blur(8px);color:var(--white);border-bottom:1px solid #26344b;padding-top:env(safe-area-inset-top)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;min-height:60px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mono{width:36px;height:36px;border-radius:8px;background:var(--amber);color:var(--ink);display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:1rem;flex:none}
+.brand strong{font-family:var(--serif);font-weight:600;font-size:1.05rem;line-height:1.2}
+.top nav{display:flex;gap:28px;font-size:.98rem;align-items:center}
+.top nav a{color:var(--muted);text-decoration:none;padding:8px 0}
+.top nav a:hover{color:var(--white)}
+.top nav .share{color:var(--ink);background:var(--amber);padding:8px 16px;border-radius:4px;font-weight:600;border:0;font:inherit;font-weight:600;cursor:pointer}
 
 /* hero */
-.hero{background:var(--ink);color:#f2f4f7;padding:56px 0 72px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:64px;align-items:center}
-.hero h1{margin:0;font-family:var(--sans);font-weight:700;font-size:clamp(2.4rem,5vw,4.3rem);line-height:1.15;letter-spacing:0;text-wrap:balance}
+.hero{position:relative;overflow:hidden;background:var(--ink);color:#f2f4f7;padding:64px 0 80px;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-60px;z-index:-2;background:url(assets/poster.jpg) center/cover;filter:blur(48px) saturate(.8);opacity:.3}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(16,26,42,.55),var(--ink) 92%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"head player" "more player";grid-template-rows:auto auto;column-gap:72px;align-items:start;align-content:center}
+.head{grid-area:head;align-self:end}
+.more{grid-area:more}
+.player{grid-area:player;margin:0;grid-row:1 / span 2;align-self:center}
+.hero h1{margin:0;font-weight:700;font-size:clamp(2.4rem,5vw,4.3rem);line-height:1.15;text-wrap:balance}
 .hero .en{margin:12px 0 0;font-family:var(--serif);font-size:clamp(1.25rem,2.4vw,1.75rem);font-weight:500;color:var(--muted)}
-.hero .lede{max-width:34em;margin:28px 0 0;font-size:1.15rem;color:#dbe2ec}
-.credit{margin:32px 0 0;padding-top:20px;border-top:1px solid #2c3b54;max-width:34em;color:var(--muted);font-size:.98rem}
-.credit b{display:block;margin-top:2px;color:var(--white);font-family:var(--serif);font-size:1.35rem;font-weight:600;
-  text-decoration:underline;text-decoration-color:var(--amber);text-decoration-thickness:3px;text-underline-offset:6px;width:fit-content}
-.actions{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap}
-.btn{font:inherit;font-weight:600;font-size:1rem;padding:12px 22px;border-radius:4px;border:2px solid var(--amber);cursor:pointer;text-decoration:none;display:inline-block}
+.hero .kind{margin:20px 0 0;font-size:.98rem;color:var(--muted)}
+.hero .lede{max-width:34em;margin:24px 0 0;font-size:1.15rem;color:#dbe2ec}
+.credit{display:flex;align-items:center;gap:14px;margin:32px 0 0;padding-top:24px;border-top:1px solid #2c3b54;max-width:34em}
+.credit .mono{width:48px;height:48px;font-size:1.15rem;border-radius:50%}
+.credit div span{display:block;color:var(--muted);font-size:.92rem;line-height:1.3}
+.credit b{display:block;font-family:var(--serif);font-size:1.3rem;font-weight:600;color:var(--white);line-height:1.3}
+.actions{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{font:inherit;font-weight:600;font-size:1rem;min-height:48px;padding:0 22px;border-radius:4px;border:2px solid var(--amber);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:10px}
 .btn.primary{background:var(--amber);color:var(--ink)}
 .btn.primary:hover{background:#ffd23f}
 .btn.ghost{background:transparent;color:var(--white);border-color:#43536e}
 .btn.ghost:hover{border-color:var(--white)}
+.dl-link{color:var(--muted);font-size:.95rem;text-underline-offset:4px;padding:12px 4px}
+.dl-link:hover{color:var(--white)}
+.player video{display:block;height:min(76vh,780px);aspect-ratio:9/16;width:auto;max-width:100%;background:#000;border-radius:8px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.player figcaption{margin-top:12px;font-size:.88rem;color:var(--muted);text-align:center}
 
-.player{margin:0}
-.player video{display:block;height:min(78vh,800px);aspect-ratio:9/16;width:auto;max-width:100%;background:#000;border-radius:6px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
-.player figcaption{margin-top:10px;font-size:.88rem;color:var(--muted);text-align:center}
-
-/* content */
-section{padding:72px 0}
-h2{font-family:var(--serif);font-weight:700;font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.2;margin:0 0 28px}
+/* sections */
+section{padding:80px 0}
+h2{font-family:var(--serif);font-weight:700;font-size:clamp(1.65rem,3vw,2.15rem);line-height:1.2;margin:0 0 28px}
 .about .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:72px}
 .about p{margin:0 0 1.15em;max-width:38em}
 .note{margin-top:28px;padding-left:16px;border-left:3px solid var(--amber);color:var(--slate);font-size:.98rem;max-width:36em}
-.about aside h3{font-family:var(--serif);font-size:1.1rem;margin:0 0 12px}
-
+.about aside h3{font-family:var(--serif);font-size:1.15rem;margin:0 0 12px}
 dl{margin:0}
-dl div{display:grid;grid-template-columns:8.5rem 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--rule)}
+dl div{display:grid;grid-template-columns:8.5rem 1fr;gap:12px;padding:13px 0;border-top:1px solid var(--rule)}
 dl div:last-child{border-bottom:1px solid var(--rule)}
 dt{color:var(--slate);font-size:.95rem}
 dd{margin:0;font-weight:500}
+dd a{text-underline-offset:4px}
 
-.quote{background:var(--white);border-block:1px solid var(--rule);padding:80px 0;text-align:center}
+.quote{background:var(--white);border-block:1px solid var(--rule);padding:88px 0;text-align:center}
 .quote blockquote{margin:0 auto;max-width:900px}
-.quote .gu{font-weight:700;font-size:clamp(1.9rem,5vw,3.4rem);line-height:1.3;margin:0}
+.quote .gu{font-weight:700;font-size:clamp(1.9rem,5vw,3.4rem);line-height:1.3;margin:0;text-wrap:balance}
 .quote .tr{margin:14px 0 0;font-family:var(--serif);font-size:1.3rem;color:var(--slate)}
 .quote cite{display:block;margin-top:22px;font-style:normal;font-size:.95rem;color:var(--slate)}
-.quote cite button{font:inherit;background:none;border:0;padding:0;color:var(--ink);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.quote cite button{font:inherit;background:none;border:0;padding:12px 6px;color:var(--ink);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 
+.message ul{list-style:none;margin:0;padding:0;max-width:860px}
+.message li{padding:22px 0 22px 20px;border-top:1px solid var(--rule);border-left:4px solid var(--amber);margin-left:0;display:grid;gap:2px}
+.message li+li{border-left-color:var(--amber)}
+.message li:last-child{border-bottom:1px solid var(--rule)}
+.message .gu{font-weight:600;font-size:clamp(1.3rem,3vw,1.7rem);line-height:1.4}
+.message .tr{font-family:var(--serif);color:var(--slate);font-size:1.05rem}
+
+.scenes{background:var(--white);border-top:1px solid var(--rule)}
 .scenes ol{list-style:none;margin:0;padding:0;max-width:760px}
 .scenes li{border-top:1px solid var(--rule)}
 .scenes li:last-child{border-bottom:1px solid var(--rule)}
-.scenes button{width:100%;display:grid;grid-template-columns:4.5rem 1fr;gap:16px;align-items:baseline;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:16px 12px 16px 14px;cursor:pointer;border-left:4px solid transparent}
-.scenes button:hover{background:#e9edf2}
-.scenes button[aria-current="true"]{border-left-color:var(--amber);background:#e9edf2;font-weight:600}
+.scenes button{width:100%;min-height:60px;display:grid;grid-template-columns:4.5rem 1fr;gap:16px;align-items:center;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:12px 12px 12px 14px;cursor:pointer;border-left:4px solid transparent}
+.scenes button:hover{background:#eef1f5}
+.scenes button[aria-current="true"]{border-left-color:var(--amber);background:#eef1f5;font-weight:600}
 .scenes time{font-variant-numeric:tabular-nums;color:var(--slate)}
 
-footer{background:var(--ink);color:var(--muted);padding:36px 0;font-size:.95rem}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer{background:var(--ink);color:var(--muted);padding:44px 0;font-size:.95rem}
+footer .wrap{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;align-items:flex-start}
 footer b{color:var(--white);font-weight:600}
+footer .f-brand{display:flex;gap:12px;align-items:center}
+footer nav{display:flex;gap:22px;flex-wrap:wrap}
+footer nav a{color:var(--muted);text-decoration:none;padding:6px 0}
+footer nav a:hover{color:var(--white)}
+.copy{width:100%;border-top:1px solid #26344b;padding-top:20px;font-size:.9rem}
+
+/* phone tab bar */
+.tabs{display:none}
+.toast{position:fixed;left:50%;bottom:calc(var(--bar) + env(safe-area-inset-bottom) + 16px);transform:translateX(-50%);background:var(--white);color:var(--ink);padding:12px 18px;border-radius:6px;font-weight:600;box-shadow:0 8px 30px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
+.toast.on{opacity:1}
 
 @media (max-width:860px){
-  .hero{padding:40px 0 56px}
-  .hero .wrap{grid-template-columns:1fr;gap:40px}
-  .player video{height:auto;width:100%;max-height:82vh;margin:0 auto}
-  .player{max-width:420px;margin:0 auto}
-  .about .wrap{grid-template-columns:1fr;gap:48px}
+  body{padding-bottom:calc(var(--bar) + env(safe-area-inset-bottom));font-size:1.05rem}
+  .wrap{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+  .top nav{display:none}
+  .top .wrap{min-height:56px}
+  .hero{padding:32px 0 44px}
+  .hero .wrap{grid-template-columns:1fr;grid-template-areas:"head" "player" "more";grid-template-rows:auto;row-gap:28px}
+  .player{grid-row:auto;justify-self:center;width:100%}
+  .player video{height:auto;width:min(100%,calc(76svh * .5625));margin:0 auto}
+  .hero .lede{margin-top:0}
+  .credit{margin-top:24px}
+  .actions .btn{flex:1 1 100%;justify-content:center}
+  .dl-link{margin:0 auto}
   section{padding:56px 0}
-  .bar nav{display:none}
+  .quote{padding:60px 0}
+  .about .wrap{grid-template-columns:1fr;gap:44px}
+  .tabs{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(16,26,42,.97);backdrop-filter:blur(8px);border-top:1px solid #26344b;padding-bottom:env(safe-area-inset-bottom)}
+  .tabs a,.tabs button{height:var(--bar);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--muted);text-decoration:none;font:inherit;font-size:.74rem;font-weight:500;background:none;border:0;cursor:pointer}
+  .tabs a:active,.tabs button:active,.tabs a[aria-current="true"]{color:var(--amber)}
+  footer nav{display:none}
 }
-@media (max-width:480px){ dl div{grid-template-columns:1fr;gap:2px} }
-@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+@media (max-width:480px){
+  dl div{grid-template-columns:1fr;gap:2px}
+  .scenes button{grid-template-columns:3.6rem 1fr;gap:10px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}}
 </style>
 </head>
 <body>
 
-<header class="bar">
+<header class="top">
   <div class="wrap">
-    <strong>Ek Bhool Aakhu Jivan</strong>
+    <a class="brand" href="#top" aria-label="Ek Bhool Aakhu Jivan, back to top">
+      <span class="mono" aria-hidden="true">JB</span>
+      <strong>Ek Bhool Aakhu Jivan</strong>
+    </a>
     <nav aria-label="Page sections">
       <a href="#about">About the film</a>
+      <a href="#message">Message</a>
       <a href="#scenes">Scenes</a>
-      <a href="#details">Details</a>
+      <button class="share" type="button" data-share>Share</button>
     </nav>
   </div>
 </header>
 
-<main>
+<main id="top">
 <div class="hero">
   <div class="wrap">
-    <div>
+    <div class="head">
       <h1 lang="gu">એક ભૂલ, આખું જીવન</h1>
       <p class="en">One Mistake, a Whole Life</p>
-      <p class="lede">A 100-second Gujarati short film about Jay, a student who falls into addiction, and the mother who helps him find his way back.</p>
-      <p class="credit">Built by <b>Janvi Mansukhbhai Badingji</b></p>
-      <div class="actions">
-        <button class="btn primary" id="watch" type="button">Watch the film</button>
-        <a class="btn ghost" href="#about">Read about it</a>
-      </div>
+      <p class="kind">Gujarati short film, 1 minute 40 seconds</p>
     </div>
+
     <figure class="player">
       <video id="film" controls playsinline preload="metadata" poster="assets/poster.jpg" aria-label="Ek Bhool Aakhu Jivan, Gujarati short film">
         <source src="assets/ek-bhool-aakhu-jivan.mp4" type="video/mp4">
@@ -133,6 +182,25 @@ footer b{color:var(--white);font-weight:600}
       </video>
       <figcaption>Gujarati audio with Gujarati subtitles</figcaption>
     </figure>
+
+    <div class="more">
+      <p class="lede">A Gujarati short film about Jay, a student who falls into addiction, and the mother who helps him find his way back.</p>
+      <div class="credit">
+        <span class="mono" aria-hidden="true">JB</span>
+        <div><span>Built by</span><b>Janvi Mansukhbhai Badingji</b></div>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="watch" type="button">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>
+          Watch the film
+        </button>
+        <button class="btn ghost" type="button" data-share>
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>
+          Share
+        </button>
+        <a class="dl-link" href="assets/ek-bhool-aakhu-jivan.mp4" download>Download video</a>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -156,6 +224,7 @@ footer b{color:var(--white);font-weight:600}
         <div><dt>Running time</dt><dd>1 minute 40 seconds</dd></div>
         <div><dt>Format</dt><dd>Vertical video, 1080 × 1920 (9:16)</dd></div>
         <div><dt>Themes</dt><dd>Addiction, family support, recovery</dd></div>
+        <div><dt>File</dt><dd><a href="assets/ek-bhool-aakhu-jivan.mp4" download>Download the MP4</a> (about 10 MB)</dd></div>
       </dl>
     </aside>
   </div>
@@ -168,6 +237,17 @@ footer b{color:var(--white);font-weight:600}
       <p class="tr">Jay, asking for help is not weakness.</p>
       <cite>Jay’s mother, at <button type="button" data-t="60.63">1:01</button></cite>
     </blockquote>
+  </div>
+</section>
+
+<section id="message" class="message">
+  <div class="wrap">
+    <h2>Message to viewers</h2>
+    <ul>
+      <li><span class="gu" lang="gu">મિત્રો, નશાથી દૂર રહો.</span><span class="tr">Friends, stay away from intoxicants.</span></li>
+      <li><span class="gu" lang="gu">ભૂલ થઈ હોય તો પણ હિંમત ન હારો.</span><span class="tr">Even if you have made a mistake, do not lose courage.</span></li>
+      <li><span class="gu" lang="gu">મદદ માગો અને તમારાં સપનાંઓને ફરી જીવંત બનાવો!</span><span class="tr">Ask for help and bring your dreams back to life.</span></li>
+    </ul>
   </div>
 </section>
 
@@ -190,30 +270,66 @@ footer b{color:var(--white);font-weight:600}
 
 <footer>
   <div class="wrap">
-    <span>© 2026 <b>Janvi Mansukhbhai Badingji</b></span>
-    <span>Ek Bhool Aakhu Jivan, Gujarati short film</span>
+    <div class="f-brand">
+      <span class="mono" aria-hidden="true">JB</span>
+      <div><b>Ek Bhool Aakhu Jivan</b><br>Gujarati short film</div>
+    </div>
+    <nav aria-label="Footer">
+      <a href="#about">About the film</a>
+      <a href="#message">Message</a>
+      <a href="#scenes">Scenes</a>
+      <a href="#top">Back to top</a>
+    </nav>
+    <p class="copy">© 2026 <b>Janvi Mansukhbhai Badingji</b>. Built by Janvi Mansukhbhai Badingji.</p>
   </div>
 </footer>
+
+<nav class="tabs" aria-label="Quick navigation">
+  <button type="button" id="tab-watch">
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Watch
+  </button>
+  <a href="#about">
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg>About
+  </a>
+  <a href="#scenes">
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6v.01M4 12v.01M4 18v.01"/></svg>Scenes
+  </a>
+  <button type="button" data-share>
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>Share
+  </button>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
   var v=document.getElementById('film');
-  var btns=[].slice.call(document.querySelectorAll('[data-t]'));
-  var chap=[].slice.call(document.querySelectorAll('#chapters button'));
-  function seek(t){
-    v.currentTime=parseFloat(t);
-    var p=v.play(); if(p&&p.catch)p.catch(function(){});
-    v.scrollIntoView({block:'center',behavior:'smooth'});
-  }
-  btns.forEach(function(b){b.addEventListener('click',function(){seek(b.getAttribute('data-t'))})});
-  document.getElementById('watch').addEventListener('click',function(){
-    var p=v.play(); if(p&&p.catch)p.catch(function(){});
+  var toast=document.getElementById('toast'),tt;
+  function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},2200)}
+  function play(){var p=v.play();if(p&&p.catch)p.catch(function(){})}
+  function seek(t){v.currentTime=parseFloat(t);play();v.scrollIntoView({block:'center',behavior:'smooth'})}
+
+  [].forEach.call(document.querySelectorAll('[data-t]'),function(b){
+    b.addEventListener('click',function(){seek(b.getAttribute('data-t'))});
   });
+  function watch(){v.scrollIntoView({block:'center',behavior:'smooth'});play()}
+  document.getElementById('watch').addEventListener('click',watch);
+  document.getElementById('tab-watch').addEventListener('click',watch);
+
+  [].forEach.call(document.querySelectorAll('[data-share]'),function(b){
+    b.addEventListener('click',function(){
+      var data={title:'એક ભૂલ, આખું જીવન (One Mistake, a Whole Life)',text:'A Gujarati short film built by Janvi Mansukhbhai Badingji.',url:location.href.split('#')[0]};
+      if(navigator.share){navigator.share(data).catch(function(){})}
+      else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(data.url).then(function(){say('Link copied')},function(){say(data.url)})}
+      else{say(data.url)}
+    });
+  });
+
+  var chap=[].slice.call(document.querySelectorAll('#chapters button'));
   var starts=chap.map(function(b){return parseFloat(b.getAttribute('data-t'))});
   v.addEventListener('timeupdate',function(){
     var t=v.currentTime,idx=-1;
-    for(var i=0;i<starts.length;i++){ if(t>=starts[i]-0.05) idx=i; }
-    chap.forEach(function(b,i){ if(i===idx) b.setAttribute('aria-current','true'); else b.removeAttribute('aria-current'); });
+    for(var i=0;i<starts.length;i++){if(t>=starts[i]-0.05)idx=i}
+    chap.forEach(function(b,i){if(i===idx)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
   });
 })();
 </script>
